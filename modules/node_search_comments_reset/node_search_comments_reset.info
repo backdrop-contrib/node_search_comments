@@ -1,0 +1,13 @@
+name = Node Comments Search Reset
+description = Resets the content type comments per page setting after a node is indexed for search.
+type = module
+backdrop = 1.x
+project = node_search_comments
+
+dependencies[] = node_search_comments
+
+maintainers[yorkshire-pudding] = Martin Price
+
+package = Search
+tags[] = Comments
+tags[] = Content

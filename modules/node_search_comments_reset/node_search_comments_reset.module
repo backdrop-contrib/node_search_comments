@@ -1,0 +1,52 @@
+<?php
+/**
+ * @file
+ *
+ * Hook for Node Search Comments Reset submodule.
+ */
+
+/**
+ * Implements hook_node_update_index().
+ */
+function node_search_comments_reset_node_update_index(Node $node) {
+  // Get the global variable so can check if we need to reset.
+  global $node_search_comments_active;
+
+  // If this is true then it means the comment_per_page has been overridden for
+  // this node.
+  if ($node_search_comments_active) {
+    // Get the node type settings from backdrop_static.
+    $node_type = node_type_get_type($node->type)->type;
+    $_node_types = &backdrop_static('_node_types_build');
+    if (!isset($_node_types)) {
+      $_node_types = _node_types_build();
+    }
+    // Reset the original setting and clear the global variable.
+    $_node_types->types[$node_type]->settings['comment_per_page'] = $node_search_comments_active;
+    unset($node_search_comments_active);
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function node_search_comments_reset_node_view(Node $node, $view_mode, $langcode) {
+  // Get the global variable so can check if we need to reset.
+  global $node_search_comments_active;
+
+  // $node = $variables['node'];
+
+  // If this is true then it means the comment_per_page has been overridden for
+  // this node.
+  if ($node_search_comments_active) {
+    // Get the node type settings from backdrop_static.
+    $node_type = node_type_get_type($node->type)->type;
+    $_node_types = &backdrop_static('_node_types_build');
+    if (!isset($_node_types)) {
+      $_node_types = _node_types_build();
+    }
+    // Reset the original setting and clear the global variable.
+    // $_node_types->types[$node_type]->settings['comment_per_page'] = $node_search_comments_active;
+    // unset($node_search_comments_active);
+  }
+}

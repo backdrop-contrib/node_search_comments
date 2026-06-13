@@ -1,0 +1,13 @@
+<?php
+/**
+ * @file
+ * Install, uninstall, update hooks, requirements and schemas.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function node_search_comments_reset_install() {
+  // Set the weight above zero so the hook is invoked after Comment module.
+  module_set_weight('node_search_comments_reset', 5);
+}

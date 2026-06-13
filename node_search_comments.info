@@ -1,0 +1,13 @@
+name = Node Comments Search
+description = Sets the content type comments per page setting before a node is indexed for search.
+type = module
+backdrop = 1.x
+
+dependencies[] = search
+dependencies[] = comment
+
+maintainers[yorkshire-pudding] = Martin Price
+
+package = Search
+tags[] = Comments
+tags[] = Content
