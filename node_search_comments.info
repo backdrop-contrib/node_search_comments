@@ -1,5 +1,5 @@
 name = Node Comments Search
-description = Sets the content type comments per page setting before a node is indexed for search.
+description = Ensure that content searches search all pages of comments.
 type = module
 backdrop = 1.x
 

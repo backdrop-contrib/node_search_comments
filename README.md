@@ -16,10 +16,11 @@ page; for example: https://github.com/backdrop-contrib/setup/wiki/Documentation.
 
 Node Search Comments overrides the normal Backdrop Search behavior which includes
 just the first page of comments. This allows all comments to be included in the
-search index for any given node.
+search index and results for any given node.
 
 It overrides the normal "Comments per page" setting for the content type if the
-number of comments on a node exceeds it while indexing for search.
+number of comments on a node exceeds it while indexing for search or returning 
+search results.
 
 Installation
 ------------
@@ -31,8 +32,9 @@ necessary.
 - Install this module using the official Backdrop CMS instructions at
   https://docs.backdropcms.org/documentation/extend-with-modules.
 - The submodule Node Search Comments Reset, which is needed to reset the
-  Comments per Page setting after the node is indexed will be enabled
-  automatically when this module is enabled.
+  Comments per Page setting after the node is indexed, will be enabled
+  automatically when this module is enabled. If you wish to uninstall this
+  module, you will need to disable and uninstall the submodule first.
 - There is no configuration for this module.
 
 Issues

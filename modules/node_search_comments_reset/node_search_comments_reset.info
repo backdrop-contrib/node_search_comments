@@ -1,5 +1,5 @@
 name = Node Comments Search Reset
-description = Resets the content type comments per page setting after a node is indexed for search.
+description = Resets the content type comments per page setting after a node is indexed for search or returned in results.
 type = module
 backdrop = 1.x
 project = node_search_comments
